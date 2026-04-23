@@ -1,0 +1,158 @@
+
+La capa application 
+	contiene la lógica de orquestación de los casos de uso. 
+	Su responsabilidad es coordinar el flujo de ejecución:
+	 	entre la entrada externa, 
+	 	los contratos del dominio y 
+	 	los servicios de negocio, 
+	 sin incorporar lógica de infraestructura ni reglas de negocio profundas. 
+	 En el motor de riesgo, 
+	 esta capa se encarga de reunir la información necesaria, 
+	 construir el contexto de evaluación e 
+	 invocar el servicio de dominio que ejecuta las reglas para producir el resultado final.
+
+application 
+	es la capa que coordina el caso de uso.
+	
+	No define las reglas profundas del negocio y 
+	tampoco resuelve detalles técnicos concretos como mocks, base de datos o HTTP.
+	Su trabajo es orquestar.
+
+	El motor o flujo se	Piensa así en esta arquitectura:
+
+		1	api 			=>	recibe la petición
+		2	application 	=>	organiza el flujo
+		3	domain 			=>	decide según reglas de negocio
+		4	infrastructure 	=
+		conecta con implementaciones reales
+		
+	Definición profunda de application
+
+		La capa application representa la ejecución del caso de uso del sistema.
+		En este proyecto, el caso de uso principal es algo como:
+
+			1	evaluar el riesgo de una empresa para un producto financiero
+
+		Entonces application es la capa que toma ese objetivo y dice:
+
+		1	recibo la solicitud ya validada
+		2	pido la información necesaria
+		3	construyo el contexto
+		4	invoco el motor del dominio
+		5	obtengo el resultado
+		6	lo regreso a la capa de entrada
+
+		1	No inventa reglas de riesgo.
+		2	No calcula directamente políticas complejas si esas políticas pertenecen al dominio.
+		3	No sabe de controladores HTTP ni de JSON.
+		4	No sabe de mocks concretos.
+
+	Solo dirige la operación.
+	
+	Orquestar significa:
+
+		1	decidir el orden de ejecución
+		2	coordinar componentes
+		3	conectar pasos del flujo
+		4	preparar datos para que el dominio trabaje
+		5	invocar servicios del dominio
+		6	devolver un resultado listo para salir
+
+	No significa crear lógica de negocio profunda.
+
+Cómo saber si una clase va en application
+	Hazte esta pregunta:
+		Si la clase responde a:
+								“cómo ejecuto el caso de uso completo”
+			va en application
+		Si responde a:
+								“qué decide el negocio”
+			va en domain
+		Si responde a:
+								“cómo entra o sale por HTTP”
+			va en api
+		Si responde a:
+								“cómo lo implemento técnicamente”
+			va en infrastructure
+			
+	Va en application:		Porque coordinan el proceso.
+	Va en domain:			Porque representan negocio.
+	Va en api:				Porque representan entrada/salida externa.
+	Va en infrastructure:	Porque son implementaciones concretas.
+	
+	En una arquitectura como esta, application puede contener principalmente:
+
+		1. Handlers
+		2. Use cases  Algunos equipos prefieren llamar a esta capa application.usecase que  handler
+						Esto expresa aún mejor que esta capa ejecuta un caso de uso.
+		3. Servicios de aplicación  A veces existen cuando hay lógica de coordinación un poco más amplia.
+						Si solo coordinan pasos del flujo, sí pueden existir.
+						Si empiezan a meter reglas de negocio reales, ya deben ir al dominio.
+		4. Ensamblado del contexto
+						Aunque el objeto EvaluationContext pertenece a domain.model, 
+						el acto de armarlo suele pertenecer a application.	
+				¿Por qué?
+						Porque aquí es donde juntas:
+
+					1	solicitud
+					2	datos contables
+					3	historial de pagos
+					4	información legal
+					5	preparas el material para que el dominio evalúe
+					
+		Qué NO debe haber en application
+			1. No debe haber DTOs HTTP.  							Eso pertenece a api.
+			2. No debe haber lógica de reglas individuales			Eso es dominio puro.
+			3. No debe haber implementaciones técnicas concretas	Eso pertenece a infraestructura.
+			4. No debe haber controllers							Eso pertenece a api.controller.
+
+
+
+Diferencia entre application y domain
+
+Esta es la distinción más importante.
+
+	domain
+		Responde:
+
+			1 	qué reglas existen
+			2 	cómo se decide el riesgo
+			3	qué significa deuda activa
+			4	qué significa monto máximo
+			5	qué significa historial excelente
+
+		Es el corazón del negocio.
+
+	application
+
+		Responde:
+
+			1	en qué orden ejecuto el flujo
+			2	qué datos necesito reunir antes de evaluar
+			3	a qué servicio de dominio llamo
+			4	cómo coordino el caso de uso completo
+
+		No decide el negocio profundo.
+		Solo ejecuta el proceso.			
+		
+Diferencia entre application y api
+	api
+		Se encarga de entrada/salida externa:
+			HTTP
+			controllers
+			DTOs
+			mappers
+			códigos de respuesta
+	application
+		Se encarga del flujo interno del caso de uso.
+
+Diferencia entre application e infrastructure
+	application
+		Dice:
+			1	necesito datos
+			2	necesito evaluar
+			3	necesito devolver resultado
+	infrastructure
+		Dice:
+			aquí está la implementación concreta para obtener datos
+			

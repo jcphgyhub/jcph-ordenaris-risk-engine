@@ -1,0 +1,12 @@
+Handler 
+	no es dominio puro ni infraestructura.
+	Es orquestación del caso de uso.
+	
+	Un handler típicamente:
+
+		1	coordina llamadas
+		2	arma contexto
+		3	invoca reglas o servicios del dominio
+		4	compone el flujo
+
+	Eso corresponde a application.

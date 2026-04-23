@@ -1,0 +1,23 @@
+spring:
+  application:
+   name: ordenaris-risk-engine
+  profiles:
+    active: dev
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+server:
+  port: 9096
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+server:
+  port: 8080

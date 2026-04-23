@@ -1,0 +1,64 @@
+
+El dominio solo debe conocer el contrato:
+Pero no debe mezclar dentro de sí mismo cómo se resuelve ese contrato.
+Las interfaces Provider pertenecen al dominio porque representan necesidades de información del negocio. 
+Sin embargo, sus implementaciones mock no forman parte del negocio, 
+sino de la infraestructura técnica usada para simular fuentes de datos. 
+Por eso deben ubicarse fuera del dominio.
+
+Uso provider por que:
+
+	1	el motor necesita información externa para decidir
+	2	la fuente puede cambiar
+	3	puede venir de mock, API, archivo, servicio externo o futuro adaptador
+	5	no quiero comprometer con que es una persistencia
+	
+	
+No uso la palabra Repository para esta carpeta por que:
+
+
+	1 No tengo aun base de datos
+	2 No guardo entidades del sistema
+	3 No tengo consultas persistentes del negocio
+	4 No implemento interfaces con Spring Data
+    4 No existe un modelo que el sistema administra directamente
+    
+
+Mi dominio piensa así:
+
+	1	necesito ventas
+	2	necesito deudas
+	3	necesito estado legal
+
+	No le importa si eso viene de:
+
+		1	un mock hardcodeado
+		2	un servicio REST
+		3	una tabla
+		3	un tercero o algun otro origen
+
+Eso justamente lo resuelve un provider
+
+Con provider que logro ? esto :
+
+	1. Desacoplamiento
+				El motor no depende de la fuente real.
+	2. Flexibilidad
+				Hoy puedo usar mocks, mañana APIs, después BD.
+	3. Pruebas más fáciles
+				Puedo simular respuestas fácilmente.
+	4. Mejor semántica
+				No prometo una persistencia que todavía no existe.
+	5. Evolución limpia
+				Cuando cambie el origen de datos, cambare implementación, no dominio.
+				
+				
+Elegi el nombre provider porque en esta fase el motor de riesgo no depende todavía
+de una base de datos propia ni de persistencia formal. Estas interfaces representan fuentes
+de información que suministran datos al proceso de evaluación, independientemente de si
+provienen de mocks, servicios externos o futuras integraciones. 
+El término repository se 
+reservó para escenarios de persistencia real, mientras que provider comunica mejor que 
+el objetivo actual es abstraer el origen de los datos 
+sin acoplar el dominio a una tecnología específica.
+

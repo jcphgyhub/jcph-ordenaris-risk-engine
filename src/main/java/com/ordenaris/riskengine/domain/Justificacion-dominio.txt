@@ -1,0 +1,110 @@
+
+La carpeta Domain: dice qué necesita el negocio
+La carpeta Infrastructure resuelve cómo se obtiene o implementa técnicamente eso
+
+
+Esto está limpio porque:
+		1	el dominio pide
+		2	la infraestructura resuelve
+
+Regla mental ORO
+A cada pregunta se responde asi:
+	 		1	“qué necesita el negocio” 			→ 	domain
+			2	“cómo lo implemento técnicamente” 	→ 	infrastructure
+
+Domain:
+		1. El dominio debe mantenerse puro
+			El dominio debe contener solamente:
+
+		2	conceptos del negocio
+		3	reglas del negocio
+		4	contratos del negocio
+		5	decisiones del negocio
+
+
+el dominio no solo son modelos, también incluye:
+
+		1	reglas de negocio
+		2	resultados de negocio
+		3	servicios de negocio
+		4	enums del negocio
+
+Regla clave de arquitectura
+
+	Las interfaces viven en el dominio
+	Las implementaciones también viven en el dominio
+	
+¿Por qué?
+
+	Porque esto es lógica de negocio pura.
+	
+	NO dependen de:
+	
+		base de datos
+		HTTP
+		frameworks
+		infraestructura
+		
+Cómo lo entiedno en mi  proyecto
+
+El motor de riesgo necesita información como:
+
+	datos contables
+	historial de pagos
+	verificación legal
+
+El negocio dice:
+
+	“para evaluar riesgo necesito estos datos”
+	“debe existir una forma de obtenerlos”
+
+Eso pertenece al dominio.
+
+======================================
+
+Pero el negocio no debería preocuparse por si esos datos vienen de:
+
+	1 un mock
+	2 una API externa
+	3 una base de datos
+	4 un archivo Excel
+	5 un sistema legado
+
+Los 5 puntos anteriores  ya pertenecen a infrastructure.
+
+por qué movemos mock fuera de domain
+
+Porque un mock no es una regla del negocio.
+	Un mock es una implementación técnica provisional o de prueba.
+
+Por ejemplo:
+	En dominio
+
+	Yo defino algo como esta  idea de negocio:
+
+		1	DatosContablesProvider
+		2	HistorialPagosProvider
+		3	VerificacionLegalProvider
+
+Eso significa:
+
+		“el motor necesita una fuente que le provea estos datos”
+
+		Eso sí es válido en dominio, porque expresa una necesidad funcional del negocio.
+		
+		
+el dominio no debe “saber” que existe un mock.
+
+El dominio solo debe saber:
+
+	1	necesito datos contables
+	2	necesito historial de pagos
+	3	necesito verificación legal
+
+No debería saber:
+
+	1	los voy a simular
+	2	vienen hardcodeados
+	3	salen de una clase temporal
+	
+	

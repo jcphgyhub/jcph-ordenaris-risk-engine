@@ -1,0 +1,117 @@
+
+La carpeta Domain: dice qué necesita el negocio
+La carpeta Infrastructure resuelve cómo se obtiene o implementa técnicamente eso
+
+Esto está limpio porque:
+		1	el dominio pide
+		2	la infraestructura resuelve
+
+Regla mental ORO
+A cada pregunta se responde asi:
+	 		1	“qué necesita el negocio” 			→ 	domain
+			2	“cómo lo implemento técnicamente” 	→ 	infrastructure
+
+Infrastructure 
+representa la parte técnica que hace posible que el sistema funcione en el mundo real, 
+pero que no define las reglas del negocio.
+
+Aqui viven las piezas que conectan tu sistema con mecanismos externos o 
+detalles de implementación, por ejemplo:
+
+	1	mocks
+	2	base de datos
+	3	clientes REST
+	4	integraciones con otros sistemas
+	5	lectura de archivos
+	6	mensajería
+	7	adaptadores técnicos
+	8	configuraciones concretas de acceso a datos
+	
+En infraestructura
+
+Cuando to coloco esto:
+
+	1	MockDatosContablesProvider
+	2	MockHistorialPagosProvider
+	3	MockVerificacionLegalProvider
+
+	Estoy diciendo:
+
+		“voy a resolver esa necesidad usando una implementación simulada”
+
+		Esto ya no es negocio.
+		Esto es una decisión técnica.
+
+	Por eso debe vivir en:
+				infrastructure.provider.mock
+	y no en:
+				domain.provider.mock
+				
+	Un mock no modela negocio, modela una estrategia técnica
+
+	MockDatosContablesProvider 
+			no representa una entidad del negocio ni una política de riesgo.
+			Representa una forma artificial de responder a un contrato.
+
+			Es decir:
+				1	no expresa una regla de evaluación
+				2	no expresa una decisión de negocio
+				3	no expresa un concepto del dominio
+
+			Expresa 
+				1	una implementación técnica de apoyo
+
+		Por eso pertenece a infraestructura.
+				
+				
+A futuro 
+	Si coloco el contrato en domain.provider y 
+	las implementaciones en infrastructure, el dominio no cambia.
+
+	Eso es muy valioso.
+
+		Este motor sigue diciendo:
+
+			1	necesito DatosContablesProvider
+			2	la infraestructura decide si esa información viene de:
+
+					mock
+					API
+					BD
+					archivo
+					tercero
+	Este desacoplamiento es exactamente 
+			una de las metas más importantes de una buena arquitectura.
+
+	Evita mezclar:
+			1 	“qué hace el negocio” con 
+			2	“cómo lo implemento”
+
+	Esa es la justificación más fuerte.
+
+	El dominio responde:
+		1	qué evalúo
+		2	qué reglas existen
+		3	qué información necesito
+		4	qué resultado produzco
+
+	La infraestructura responde:
+		1	cómo obtengo la información
+		2	desde qué tecnología
+		3	con qué mecanismo técnico
+		5	con qué implementación concreta
+
+	No debemos mezclar ambas conceptos o cosas en domain, Por que el diseño se vuelve menos claro.
+
+	Qué gana esta arquitectura con el dominio e infraestructura
+		1. Más claridad
+						Queda claro qué es negocio y qué es soporte técnico.
+		2. Más mantenibilidad
+						Puedo cambiar mocks por APIs reales sin tocar el núcleo.
+		3. Más facilidad para pruebas
+						Puedo tener varias implementaciones técnicas sin modificar reglas.
+		4. Más alineación con estándares
+						DDD, Clean Architecture y Hexagonal separan contratos del negocio de adaptadores técnicos.
+		5. Mejor defensa en revisión técnica
+						Es una forma de justificar la estructura con mucha más solidez.
+						

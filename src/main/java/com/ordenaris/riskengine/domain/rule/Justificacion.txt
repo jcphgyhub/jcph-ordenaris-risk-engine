@@ -1,0 +1,7 @@
+
+El contrato común queda centralizado en RiskRule, 
+mientras que cada política concreta se implementa como una clase específica y desacoplada.
+
+En domain.rule.impl solo deben existir implementaciones concretas de reglas de negocio. 
+Cada una representa una política evaluable independiente dentro del motor de riesgo.
+
