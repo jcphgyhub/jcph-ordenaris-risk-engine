@@ -1,95 +1,188 @@
-
-👤 Autor
-
-Juan Carlos Pérez
-Backend Engineer | Java | Spring Boot | Arquitectura Hexagonal  | Python 
-
-Email: jcphgy@gmail.com
-GitHub: https://github.com/jcphgyhub
-LinkedIn: https://linkedin.com/in/jcphsrdeveloper/
-
 # Ordenaris Risk Engine
 
-Motor de evaluación de riesgo crediticio empresarial desarrollado con Java y Spring Boot.
+Motor de evaluación de riesgo crediticio empresarial desarrollado con Java y Spring Boot, orientado a arquitectura hexagonal, separación de responsabilidades y validación rigurosa de reglas de negocio.
 
 ---
 
-## Descripción
+## Índice
 
-**Ordenaris Risk Engine** es un servicio backend que permite evaluar el riesgo crediticio de empresas de manera automatizada, mediante un conjunto de reglas de negocio configurables y desacopladas.
+1. Autor  
+2. Resumen ejecutivo  
+3. Descripción del proyecto  
+4. Objetivo  
+5. Alcance funcional  
+6. Arquitectura del sistema  
+   6.1 Principios arquitectónicos  
+   6.2 Capas del sistema  
+   6.3 Flujo de evaluación  
+   6.4 Decisiones de diseño  
+7. Estructura del proyecto  
+8. Tecnologías y herramientas  
+   8.1 Core tecnológico  
+   8.2 API y documentación  
+   8.3 Validación  
+   8.4 Testing  
+   8.5 Productividad del desarrollador  
+   8.6 Gestión de build y dependencias  
+9. Ejecución del proyecto  
+   9.1 Requisitos  
+   9.2 Ejecución local  
+   9.3 Swagger UI  
+10. Escenarios de prueba disponibles en entorno mock  
+11. Ejemplos de requests  
+12. Estrategia de pruebas  
+   12.1 Enfoque de pruebas  
+   12.2 Objetivo de las pruebas  
+   12.3 Beneficios  
+   12.4 Pruebas unitarias, funcionales e integración  
+   12.5 Casos de prueba por capa  
+   12.6 Ejecución de pruebas  
+   12.7 Reportes  
+   12.8 Notas importantes de negocio  
+13. Limitaciones actuales  
+14. Mejoras futuras  
+15. Contexto del proyecto  
 
-El sistema recibe una solicitud de crédito, consulta distintas fuentes de información (contable, historial de pagos y legal) y aplica reglas para determinar:
+---
 
-- Nivel de riesgo final (`BAJO`, `MEDIO`, `ALTO`, `RECHAZADO`)
+## 1. Autor
+
+**Juan Carlos Pérez**  
+Backend Engineer | Java | Spring Boot | Arquitectura Hexagonal | Python  
+
+**Email:** jcphgy@gmail.com  
+**GitHub:** https://github.com/jcphgyhub  
+**LinkedIn:** https://linkedin.com/in/jcphsrdeveloper/
+
+---
+
+## 2. Resumen ejecutivo
+
+**Ordenaris Risk Engine** es un servicio backend que evalúa el riesgo crediticio de empresas de forma automatizada mediante reglas de negocio configurables, desacopladas y orientadas al dominio.
+
+El sistema recibe una solicitud de crédito, consulta distintas fuentes de información y determina:
+
+- Nivel de riesgo final: `BAJO`, `MEDIO`, `ALTO` o `RECHAZADO`
 - Reglas evaluadas y su resultado
 - Motivo final de la decisión
 
-Este proyecto fue diseñado siguiendo principios de arquitectura moderna utilizados en entornos enterprise.
+El proyecto está diseñado con enfoque **Spring Boot + Arquitectura Hexagonal / Clean Architecture**, priorizando:
+
+- claridad del dominio
+- extensibilidad del motor de reglas
+- independencia de infraestructura
+- alta testabilidad
+- facilidad de evolución hacia entornos empresariales
 
 ---
 
-## Objetivo
+## 3. Descripción del proyecto
 
-Construir un motor de evaluación de riesgo:
+El objetivo funcional del sistema es resolver un problema común en entornos financieros y corporativos: **evaluar solicitudes de crédito empresarial de manera consistente, trazable y automatizable**.
 
-- Modular
-- Extensible
-- Desacoplado
-- Basado en reglas
-- Preparado para integrarse con múltiples fuentes de datos
+Para ello, el motor:
+
+1. recibe una solicitud de crédito,
+2. consulta fuentes externas o simuladas,
+3. construye un contexto de evaluación,
+4. ejecuta reglas de negocio por prioridad,
+5. consolida los resultados,
+6. genera una decisión final explicable.
+
+El diseño está inspirado en prácticas comunes de software empresarial, con especial énfasis en:
+
+- núcleo de negocio desacoplado,
+- puertos y adaptadores,
+- pruebas centradas en reglas de negocio,
+- capacidad de sustituir mocks por integraciones reales sin alterar el dominio.
 
 ---
 
-## Tecnologías
+## 4. Objetivo
 
-- Java 21
-- Spring Boot
-- Maven
-- Lombok
-- Springdoc OpenAPI (Swagger)
+Construir un motor de evaluación de riesgo que sea:
+
+- modular
+- extensible
+- desacoplado
+- basado en reglas
+- orientado al dominio
+- fácil de probar
+- preparado para integrarse con múltiples fuentes de datos
 
 ---
 
-## Arquitectura
+## 5. Alcance funcional
 
-El proyecto sigue una arquitectura basada en separación de capas inspirada en **Clean Architecture / Hexagonal Architecture**.
+El sistema actual permite:
 
-### Capas del sistema
+- evaluar solicitudes de crédito empresarial
+- clasificar el nivel de riesgo final
+- ejecutar múltiples reglas desacopladas
+- identificar el motivo de la decisión
+- operar con fuentes mock para pruebas determinísticas
+- exponer la evaluación mediante una API REST documentada
 
-#### 1. API
+---
 
-Paquetes:
+## 6. Arquitectura del sistema
+
+### 6.1 Principios arquitectónicos
+
+El proyecto sigue principios de **Arquitectura Hexagonal** y **Clean Architecture**, alineados con una organización clara del software por responsabilidades.
+
+Principios aplicados:
+
+- **Separación de responsabilidades**
+- **Desacoplamiento del dominio respecto al framework**
+- **Puertos y adaptadores**
+- **Alta cohesión y bajo acoplamiento**
+- **Testabilidad del núcleo de negocio**
+- **Extensibilidad por composición de reglas**
+- **Sustitución sencilla de infraestructura**
+
+La idea central es que el sistema tenga un **núcleo de negocio** y alrededor puntos de conexión con el mundo exterior.
+
+---
+
+### 6.2 Capas del sistema
+
+#### API
+
+**Paquetes:**
 - `api.controller`
 - `api.dto.request`
 - `api.dto.response`
 - `api.mapper`
 
-Responsabilidades:
-- Exponer endpoints REST
-- Recibir y validar requests
-- Convertir DTOs a objetos de dominio
-- Devolver respuestas HTTP
+**Responsabilidades:**
+- exponer endpoints REST
+- recibir y validar requests
+- convertir DTOs a objetos del caso de uso
+- devolver respuestas HTTP
 
-> ⚠️ No contiene lógica de negocio
+**Importante:**  
+Esta capa **no contiene lógica de negocio**.
 
 ---
 
-#### 2. Application
+#### Application
 
-Paquete:
+**Paquete:**
 - `application.handler`
 
-Responsabilidades:
-- Orquestar el caso de uso
-- Consultar fuentes externas
-- Construir el contexto de evaluación
-- Invocar el motor de riesgo
+**Responsabilidades:**
+- orquestar el caso de uso
+- consultar providers
+- construir el contexto de evaluación
+- invocar el servicio de dominio
+- coordinar el flujo sin mezclar detalles HTTP con reglas de negocio
 
 ---
 
-#### 3. Domain (núcleo del negocio)
+#### Domain
 
-Paquetes:
+**Paquetes:**
 - `domain.model`
 - `domain.enums`
 - `domain.provider`
@@ -98,28 +191,31 @@ Paquetes:
 - `domain.result`
 - `domain.service`
 
-Responsabilidades:
-- Definir entidades del negocio
-- Definir contratos (interfaces)
-- Implementar reglas de riesgo
-- Ejecutar el motor de evaluación
+**Responsabilidades:**
+- definir el modelo del negocio
+- definir contratos del dominio
+- encapsular reglas de riesgo
+- ejecutar el motor de evaluación
+- producir el resultado final
 
-> 🔥 Esta capa no depende de ninguna otra (principio clave en arquitecturas enterprise)
+**Principio clave:**  
+Esta capa representa el corazón del sistema y debe mantenerse independiente de frameworks, persistencia e infraestructura.
 
 ---
 
-#### 4. Infrastructure
+#### Infrastructure
 
-Paquetes:
+**Paquetes:**
 - `infrastructure.provider.mock`
 
-Responsabilidades:
-- Implementar fuentes de datos externas (mock)
-- Permitir ejecución sin integraciones reales
+**Responsabilidades:**
+- implementar fuentes de datos externas simuladas
+- permitir ejecución del sistema sin dependencias reales
+- facilitar pruebas funcionales e integración controlada
 
 ---
 
-## Flujo de evaluación
+### 6.3 Flujo de evaluación
 
 ```text
 HTTP Request
@@ -145,65 +241,178 @@ Mapper
 HTTP Response
 
 
-## 🧠 Decisiones de diseño
 
-* **Arquitectura Hexagonal**
-  Permite desacoplar el dominio del resto del sistema, facilitando pruebas y evolución.
+### 6.4 Decisiones de diseño
 
-* **Reglas como componentes independientes**
-  Cada regla implementa una interfaz común (`RiskRule`), permitiendo agregar nuevas reglas sin modificar el motor.
+#### Arquitectura Hexagonal
 
-* **Uso de EvaluationContext**
-  Centraliza el estado de la evaluación evitando múltiples parámetros y favoreciendo consistencia.
+Permite desacoplar el dominio del resto del sistema y facilita evolución, mantenimiento y pruebas.
 
-* **Providers como puertos del dominio**
-  Permiten cambiar fácilmente de mocks a integraciones reales (DB, APIs externas).
+#### Reglas como componentes independientes
 
-* **Enums con comportamiento**
-  `NivelRiesgo` y `ProductoFinanciero` encapsulan lógica, evitando código duplicado en reglas.
+Cada regla implementa una interfaz común (`RiskRule`), lo que permite agregar nuevas reglas sin modificar el motor principal.
 
-* **Separación clara de responsabilidades**
-  Controller → Handler → Domain → Rules
+#### Uso de `EvaluationContext`
 
+Centraliza el estado de la evaluación, evita listas extensas de parámetros y mejora la consistencia del flujo.
 
+#### Providers como puertos del dominio
 
-## ⚠️ Limitaciones y mejoras futuras
+Permiten cambiar implementaciones mock por fuentes reales como base de datos, APIs externas o servicios internos sin afectar la lógica de negocio.
 
-* Los providers actuales son mocks en memoria (no persistencia real)
-* No existe versionado de reglas ni configuración dinámica
-* El motor no soporta reglas configurables vía base de datos
-* No se maneja concurrencia avanzada ni auditoría persistente
+#### Enums con comportamiento
 
-### Posibles mejoras
+Objetos como `NivelRiesgo` y `ProductoFinanciero` encapsulan reglas y comportamiento útil del dominio, reduciendo duplicación de lógica.
 
-* Integración con base de datos (PostgreSQL)
-* Motor de reglas configurable (rule engine)
-* Exposición de métricas (Micrometer / Prometheus)
-* Versionado de evaluaciones
+#### Separación clara de responsabilidades
+
+El flujo queda bien delimitado:
 
 
-## 📌 Contexto
-
-Este proyecto fue desarrollado como parte de una prueba técnica, con el objetivo de demostrar:
-
-* Diseño de arquitectura desacoplada
-* Modelado de dominio
-* Implementación de un motor de reglas
-* Buenas prácticas en desarrollo backend
-
-El enfoque principal fue priorizar claridad, extensibilidad y separación de responsabilidades.
+Controller → Handler → Domain → Rules
 
 
+---
+
+## 7. Estructura del proyecto
+
+```text
+src/main/java/
+└── ...
+    ├── api
+    │   ├── controller
+    │   ├── dto
+    │   │   ├── request
+    │   │   └── response
+    │   └── mapper
+    ├── application
+    │   └── handler
+    ├── domain
+    │   ├── model
+    │   ├── enums
+    │   ├── provider
+    │   ├── rule
+    │   │   └── impl
+    │   ├── result
+    │   └── service
+    └── infrastructure
+        └── provider
+            └── mock
+```
+
+Esta estructura sigue la arquitectura del sistema y favorece:
+
+* claridad del negocio
+* independencia del dominio
+* facilidad para pruebas
+* sustitución de infraestructura
+
+---
+
+## 8. Tecnologías y herramientas
+
+### 8.1 Core tecnológico
 
 
-## ▶️ Ejecución del proyecto
+| Tecnología      | Descripción                                                         |
 
-### Requisitos
+| --------------- | ------------------------------------------------------------------- |
+
+| Java 21         | Lenguaje principal con capacidades modernas y mejor expresividad    |
+
+| Spring Boot     | Framework para construir la API REST y el arranque de la aplicación |
+
+| Maven           | Gestión de dependencias y ciclo de vida del proyecto                |
+
+| Tomcat embebido | Servidor HTTP integrado para ejecución standalone                   |
+
+
+
+---
+
+### 8.2 API y documentación
+
+| Tecnología                  | Descripción                                        |
+
+| --------------------------- | -------------------------------------------------- |
+
+| Spring Web MVC              | Exposición de endpoints REST                       |
+
+| Springdoc OpenAPI (Swagger) | Generación automática de documentación interactiva |
+
+
+**Acceso a Swagger UI:**
+
+```text
+http://localhost:9096/swagger-ui.html
+```
+
+---
+
+### 8.3 Validación
+
+| Tecnología                             | Descripción                                                                                          |
+
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+
+| Jakarta Validation / Spring Validation | Validación declarativa de requests con anotaciones como `@NotNull`, `@NotBlank`, `@DecimalMin`, etc. |
+
+
+---
+
+### 8.4 Testing
+
+| Tecnología       | Descripción                                                      |
+
+| ---------------- | ---------------------------------------------------------------- |
+
+| JUnit 5          | Framework principal para pruebas unitarias                       |
+
+| Spring Boot Test | Soporte para pruebas de integración y levantamiento del contexto |
+
+
+---
+
+### 8.5 Productividad del desarrollador
+
+| Tecnología           | Descripción                             |
+
+| -------------------- | --------------------------------------- |
+
+| Lombok               | Reducción de código repetitivo          |
+
+| Spring Boot DevTools | Soporte para recarga durante desarrollo |
+
+
+---
+
+### 8.6 Gestión de build y dependencias
+
+El proyecto utiliza Maven con:
+
+* `spring-boot-maven-plugin` para empaquetado y ejecución
+* `maven-compiler-plugin` para compilación y soporte de annotation processing
+
+También se apoya en la gestión centralizada de dependencias de Spring Boot para mantener compatibilidad entre librerías.
+
+Esto permite:
+
+* versionado consistente
+* reducción de configuración manual
+* compatibilidad entre componentes del stack
+
+---
+
+## 9. Ejecución del proyecto
+
+### 9.1 Requisitos
 
 * Java 21
 * Maven 3.9+
 
-### Ejecutar en local
+---
+
+### 9.2 Ejecución local
 
 ```bash
 mvn clean install
@@ -218,7 +427,7 @@ http://localhost:9096
 
 ---
 
-### Swagger UI
+### 9.3 Swagger UI
 
 Puedes probar la API en:
 
@@ -226,54 +435,54 @@ Puedes probar la API en:
 http://localhost:9096/swagger-ui.html
 ```
 
+---
+
+## 10. Escenarios de prueba disponibles en entorno mock
+
+El proyecto incluye un conjunto de datos simulados para validar el motor de evaluación de riesgo sin depender de bases de datos o APIs externas.
+
+Cada `empresaId` representa un escenario de negocio específico.
+
+| Empresa           | Escenario                                         | Resultado esperado |
+
+| ----------------- | ------------------------------------------------- | ------------------ |
+
+| `EMP-001`         | Caso base con historial excelente                 | BAJO               |
+
+| `EMP-002`         | Deuda activa + juicio mercantil                   | RECHAZADO          |
+
+| `EMP-003`         | Empresa madura con historial excelente            | BAJO               |
+
+| `EMP-004`         | Empresa nueva con comportamiento irregular        | MEDIO              |
+
+| `EMP-LOW-001`     | Cliente sano sin riesgos                          | BAJO               |
+
+| `EMP-HISTORY-001` | Historial de pagos excelente                      | BAJO               |
+
+| `EMP-REJECT-001`  | Deuda vencida mayor a 90 días                     | RECHAZADO          |
+
+| `EMP-LEGAL-001`   | Juicio mercantil activo                           | ALTO               |
+
+| `EMP-NEW-001`     | Empresa con antigüedad menor a 18 meses           | MEDIO              |
+
+| `EMP-HIGH-001`    | Monto solicitado mayor a 8x ventas                | ALTO               |
+
+| `EMP-STRICT-001`  | Producto estricto (arrendamiento financiero)      | MEDIO              |
+
+| `EMP-BORDER-001`  | Caso límite (exactamente 8x ventas)               | BAJO               |
+
+| `EMP-COMBO-001`   | Empresa nueva + historial excelente + monto alto  | MEDIO              |
+
+| `EMP-COMBO-002`   | Caso combinado severo (legal + producto estricto) | RECHAZADO          |
 
 
-## 🧪 Escenarios de prueba disponibles en entorno mock
-
-El proyecto incluye un conjunto de datos simulados (mocks) que permiten probar el motor de evaluación de riesgo sin depender de fuentes externas como bases de datos o APIs.
-
-Cada `empresaId` representa un escenario de negocio específico diseñado para validar distintas reglas del dominio.
+Estos escenarios funcionan como **documentación viva del dominio**, porque expresan reglas reales del negocio mediante casos concretos.
 
 ---
 
-| Empresa           		| Escenario                                         | Resultado esperado |
+## 11. Ejemplos de requests
 
-| --------------------------| ------------------------------------------------- | ------------------ |
-
-| `EMP-001`--------------| Caso base con historial excelente                 | BAJO               |
-
-| `EMP-002`--------------| Deuda activa + juicio mercantil                   | RECHAZADO          |
-
-| `EMP-003`--------------| Empresa madura con historial excelente            | BAJO               |
-
-| `EMP-004`--------------| Empresa nueva con comportamiento irregular        | MEDIO              |
-
-| `EMP-LOW-001`---------| Cliente sano sin riesgos                          | BAJO               |
-
-| `EMP-HISTORY-001`----| Historial de pagos excelente                      | BAJO               |
-
-| `EMP-REJECT-001`-----| Deuda vencida mayor a 90 días                     | RECHAZADO          |
-
-| `EMP-LEGAL-001`------| Juicio mercantil activo                           | ALTO               |
-
-| `EMP-NEW-001`---------| Empresa con antigüedad menor a 18 meses           | MEDIO              |
-
-| `EMP-HIGH-001`-------| Monto solicitado mayor a 8x ventas                | ALTO               |
-
-| `EMP-STRICT-001`-----| Producto estricto (arrendamiento financiero)      | MEDIO              |
-
-| `EMP-BORDER-001`-----| Caso límite (exactamente 8x ventas)               | BAJO               |
-
-| `EMP-COMBO-001`------| Empresa nueva + historial excelente + monto alto  | MEDIO              |
-
-| `EMP-COMBO-002`------| Caso combinado severo (legal + producto estricto) | RECHAZADO          |
-
-
----
-
-### 🚀 Ejemplos de requests para probar en Swagger
-
-#### ✔️ Cliente sano
+### Cliente sano
 
 ```json
 {
@@ -284,7 +493,7 @@ Cada `empresaId` representa un escenario de negocio específico diseñado para v
 }
 ```
 
-#### ❌ Rechazo por deuda activa
+### Rechazo por deuda activa
 
 ```json
 {
@@ -295,7 +504,7 @@ Cada `empresaId` representa un escenario de negocio específico diseñado para v
 }
 ```
 
-#### ⚠️ Riesgo alto por demanda legal
+### Riesgo alto por demanda legal
 
 ```json
 {
@@ -306,7 +515,7 @@ Cada `empresaId` representa un escenario de negocio específico diseñado para v
 }
 ```
 
-#### 📈 Alta solicitud vs ventas
+### Alta solicitud vs ventas
 
 ```json
 {
@@ -317,7 +526,7 @@ Cada `empresaId` representa un escenario de negocio específico diseñado para v
 }
 ```
 
-#### 🏢 Empresa nueva
+### Empresa nueva
 
 ```json
 {
@@ -328,7 +537,7 @@ Cada `empresaId` representa un escenario de negocio específico diseñado para v
 }
 ```
 
-#### 💼 Producto estricto (incrementa riesgo)
+### Producto estricto
 
 ```json
 {
@@ -339,7 +548,7 @@ Cada `empresaId` representa un escenario de negocio específico diseñado para v
 }
 ```
 
-#### ⚖️ Caso combinado severo
+### Caso combinado severo
 
 ```json
 {
@@ -350,72 +559,119 @@ Cada `empresaId` representa un escenario de negocio específico diseñado para v
 }
 ```
 
+---
 
+## 12. Estrategia de pruebas
 
-------------------
-🧪 Estrategia de pruebas
+La estrategia de pruebas del proyecto está diseñada para validar el motor de evaluación de riesgo desde la perspectiva más importante del sistema: **el negocio**.
 
-Las pruebas unitarias del proyecto están diseñadas para validar el comportamiento del motor de evaluación de riesgo desde una perspectiva de negocio.
+El foco principal no está en probar Spring por probar Spring, sino en asegurar que:
 
-Se cubren distintos tipos de escenarios:
+* cada regla del dominio se aplique correctamente,
+* el motor conserve coherencia,
+* el resultado final refleje el comportamiento esperado,
+* los escenarios sean reproducibles,
+* no existan regresiones funcionales.
 
+---
 
-Casos positivos (cuando una regla aplica)
+### 12.1 Enfoque de pruebas
 
-Casos negativos (cuando no debe aplicarse)
+Las pruebas cubren:
 
-Escenarios límite (edge cases)
+* casos positivos
+* casos negativos
+* escenarios límite
+* combinaciones de reglas
+* estados previos del sistema
+* condiciones de error y validación
 
-Estados previos del sistema (consistencia)
+Se sigue un enfoque donde el dominio puede probarse sin depender del framework.
 
-Condiciones de error y validación
+---
 
-📌 Enfoque
-
-Las pruebas unitarias validan distintos escenarios del dominio, incluyendo casos positivos, negativos, escenarios límite y condiciones de error, asegurando el comportamiento
-correcto del motor de evaluación de riesgo.
-
-
-🎯 Objetivo
+### 12.2 Objetivo de las pruebas
 
 Garantizar que cada regla de negocio:
 
+* se aplique correctamente cuando corresponde
+* no genere efectos secundarios indebidos
+* respete estados previos como `RECHAZADO`
+* maneje correctamente entradas inválidas
+* preserve consistencia del resultado de evaluación
 
-Se aplique correctamente cuando corresponde
+---
 
-No genere efectos secundarios indebidos
-Respete estados previos como RECHAZADO
-Maneje correctamente entradas inválidas
+### 12.3 Beneficios
 
+* alta confiabilidad del motor de decisiones
+* facilidad de mantenimiento y extensión
+* validación independiente del framework
+* cobertura de escenarios reales de negocio
+* detección temprana de regresiones
 
-🧠 Beneficios
+---
 
-Alta confiabilidad del motor de decisiones
+### 12.4 Pruebas unitarias, funcionales e integración
 
-Facilidad de mantenimiento y extensión
+El proyecto incluye pruebas en distintos niveles:
 
-Validación independiente del framework (Spring-free testing)
+#### Pruebas unitarias del dominio
 
-Cobertura de escenarios reales de negocio
+Son la pieza más importante del proyecto. Validan directamente reglas del negocio y comportamiento del motor sin contexto Spring.
+
+#### Pruebas funcionales del flujo
+
+Comprueban que la combinación de providers, contexto y servicio produce decisiones correctas.
+
+#### Pruebas de integración
+
+Verifican el flujo completo desde el endpoint REST hasta el resultado final.
+
+---
+
+### 12.5 Casos de prueba por capa
+
+| Clase                                 | Tipo de prueba | Descripción                                      |
+
+| ------------------------------------- | -------------- | ------------------------------------------------ |
+
+| `OrdenarisRiskEngineApplicationTests` | Contexto       | Verifica que la aplicación levanta correctamente |
+
+| `DeudaActivaRuleTest`                 | Dominio        | Valida rechazo por deuda vencida mayor a 90 días |
+
+| `AltaSolicitudVsVentasRuleTest`       | Dominio        | Evalúa riesgo alto por monto vs ventas           |
+
+| `EmpresaNuevaRuleTest`                | Dominio        | Garantiza riesgo mínimo para empresas nuevas     |
+
+| `HistorialExcelenteRuleTest`          | Dominio        | Reduce riesgo por buen historial de pagos        |
+
+| `ProductoEstrictoRuleTest`            | Dominio        | Incrementa riesgo por producto estricto          |
+
+| `DemandaLegalAbiertaRuleTest`         | Dominio        | Eleva riesgo por condiciones legales             |
+
+| `RiskEvaluationServiceTest`           | Servicio       | Verifica ejecución completa del motor            |
+
+| `RiskEvaluationServiceTerminalTest`   | Servicio       | Valida corte de ejecución en reglas terminales   |
+
+| `RiskEvaluationHandlerTest`           | Aplicación     | Orquesta providers + contexto + motor            |
+
+| `EvaluationContextTest`               | Dominio        | Valida comportamiento del contexto               |
+
+| `RiskEvaluationIntegrationTest`       | Integración    | Flujo completo vía endpoint REST                 |
 
 
 ---
 
-## 🧪 Ejecución de pruebas
+### 12.6 Ejecución de pruebas
 
-El proyecto incluye pruebas unitarias basadas en **JUnit 5**, ejecutadas mediante **Maven Surefire Plugin**.
-
----
-
-### ▶️ Ejecutar todas las pruebas
+#### Ejecutar todas las pruebas
 
 ```bash
 mvn clean test
 ```
 
----
-
-### ▶️ Ejecutar una clase específica
+#### Ejecutar una clase específica
 
 ```bash
 mvn -Dtest=DeudaActivaRuleTest test
@@ -427,36 +683,19 @@ También puedes ejecutar múltiples clases:
 mvn -Dtest=DeudaActivaRuleTest,DemandaLegalAbiertaRuleTest test
 ```
 
----
-
-### ▶️ Ejecutar un método específico
+#### Ejecutar un método específico
 
 ```bash
 mvn -Dtest=DeudaActivaRuleTest#shouldSetRejectedWhenDebtOver90DaysExists test
 ```
 
----
-
-### 🔍 Visualizar ejecución en consola
-
-Durante la ejecución, Maven mostrará qué clases de test están corriendo:
-
-```text
-[INFO] Running com.ordenaris.riskengine.domain.rule.impl.DeudaActivaRuleTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
-```
-
----
-
-### 🔎 Mostrar detalle de cada test en consola
-
-Para visualizar cada método ejecutado:
+#### Mostrar resumen en consola
 
 ```bash
 mvn -Dtest=DeudaActivaRuleTest -Dsurefire.printSummary=true test
 ```
 
-O con salida completa en consola:
+#### Mostrar salida completa en consola
 
 ```bash
 mvn -Dtest=DeudaActivaRuleTest -Dsurefire.useFile=false test
@@ -464,178 +703,53 @@ mvn -Dtest=DeudaActivaRuleTest -Dsurefire.useFile=false test
 
 ---
 
-### 📁 Reportes de pruebas
+### 12.7 Reportes
 
-Maven genera reportes detallados en:
+Los reportes se generan en:
 
 ```text
 target/surefire-reports/
 ```
 
-Ejemplo de archivos generados:
+Ejemplos:
 
 ```text
 DeudaActivaRuleTest.txt
 DemandaLegalAbiertaRuleTest.txt
 ```
 
-Estos archivos contienen:
+Estos reportes contienen:
 
-* Número de tests ejecutados
-* Errores y fallos
-* Tiempo de ejecución
+* número de tests ejecutados
+* errores y fallos
+* tiempos de ejecución
 
----
-
-### ✅ Resultado esperado
-
-Si todas las pruebas pasan correctamente:
+Resultado esperado:
 
 ```text
 Tests run: X, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
 
-
-🧪 Pruebas unitarias e integración
-
-
-El proyecto incluye una batería completa de pruebas que validan 
-el comportamiento del motor de evaluación de riesgo en distintos niveles: 
-dominio, 
-servicio, 
-handler e 
-integración.
-
-📦 Estructura de pruebas
-
-Las pruebas están organizadas por capa siguiendo la arquitectura del sistema:
-
-
-Clase	Tipo de prueba	Descripción
-
-OrdenarisRiskEngineApplicationTests	Contexto	Verifica que la aplicación levanta correctamente
-
-DeudaActivaRuleTest	Dominio	Valida rechazo por deuda vencida > 90 días
-
-AltaSolicitudVsVentasRuleTest	Dominio	Evalúa riesgo alto por monto vs ventas
-
-EmpresaNuevaRuleTest	Dominio	Garantiza riesgo mínimo para empresas nuevas
-
-HistorialExcelenteRuleTest	Dominio	Reduce riesgo por buen historial de pagos
-
-ProductoEstrictoRuleTest	Dominio	Incrementa riesgo por producto estricto
-
-DemandaLegalAbiertaRuleTest	Dominio	Eleva riesgo por condiciones legales
-
-RiskEvaluationServiceTest	Servicio	Verifica ejecución completa del motor
-
-RiskEvaluationServiceTerminalTest	Servicio	Valida corte de ejecución en reglas terminales
-
-RiskEvaluationHandlerTest	Aplicación	Orquesta providers + contexto + motor
-
-EvaluationContextTest	Dominio	Valida comportamiento del contexto
-
-RiskEvaluationIntegrationTest	Integración	Flujo completo vía endpoint REST
-
-▶️ Cómo ejecutar las pruebas
-
-
-Ejecutar todas las pruebas:
-
-
-mvn test
-
-
-Ejecutar una clase específica:
-
-
-mvn -Dtest=NombreDeLaClase test
-
-Ejemplo:
-
-
-mvn -Dtest=DeudaActivaRuleTest test
-
-Resultado esperado
-
-
-Todas las pruebas deben ejecutarse sin errores:
-
-
-Tests run: X, Failures: 0, Errors: 0, Skipped: 0
-
-BUILD SUCCESS
-
-Qué validan estas pruebas
-
-
-Las pruebas cubren escenarios reales del negocio:
-
-
-Reglas críticas (rechazo automático)
-
-Casos borde (límites de evaluación)
-
-Combinación de reglas
-
-Flujo completo del motor
-
-Integración API → dominio
-
-💡 Nota
-
-
-Las pruebas utilizan providers mock, por lo que:
-
-
-No requieren base de datos
-
-No dependen de servicios externos
-
-Son determinísticas y reproducibles
-
-🧠 Recomendación
-
-
-Estas pruebas están diseñadas para:
-
-Validar lógica de negocio de forma aislada
-
-Detectar regresiones rápidamente
-
-Servir como documentación viva del sistema
-
-
-
 ---
 
-### ⚠️ Notas
+### 12.8 Notas importantes de negocio
 
-* Los tests siguen el patrón **AAA (Arrange, Act, Assert)**
-* Se enfocan en validar reglas de negocio del dominio
-* No requieren contexto Spring (son pruebas unitarias puras)
-* Los datos utilizados son determinísticos y controlados
+Estas reglas de negocio son parte esencial del comportamiento esperado y también del diseño de pruebas:
 
-
-
-
----
-
-### 🧠 Notas importantes
-
-* El nivel de riesgo inicial siempre comienza en **BAJO**.
-* Las reglas se ejecutan por prioridad y pueden:
+* el nivel de riesgo inicial comienza en `BAJO`
+* las reglas se ejecutan por prioridad
+* una regla puede:
 
   * aumentar el riesgo
-  * disminuirlo
-  * o establecer un estado terminal (`RECHAZADO`)
-* Algunas reglas son **críticas** y tienen mayor impacto:
+  * disminuir el riesgo
+  * establecer un estado terminal como `RECHAZADO`
+* algunas reglas son críticas y tienen mayor impacto:
 
   * `DEUDA_ACTIVA`
   * `DEMANDA_LEGAL_ABIERTA`
-* El producto `ARRENDAMIENTO_FINANCIERO` incrementa el riesgo automáticamente.
-* Los datos mock están diseñados para cubrir:
+* el producto `ARRENDAMIENTO_FINANCIERO` incrementa el riesgo automáticamente
+* los datos mock cubren:
 
   * casos simples
   * casos borde
@@ -643,132 +757,77 @@ Servir como documentación viva del sistema
 
 ---
 
-### 🧩 Recomendación
+### Nota metodológica de pruebas
 
-Para pruebas automatizadas o entornos productivos, 
-se recomienda reemplazar los providers mock por implementaciones reales conectadas a fuentes de datos externas.
+Las pruebas siguen el patrón **AAA (Arrange, Act, Assert)** y están pensadas para que el dominio pueda validarse de forma aislada.
 
----
+Características de la suite:
 
-
-## 🛠️ Arquitectura de herramientas de desarrollo
-
-El proyecto está construido sobre un stack moderno orientado a aplicaciones backend empresariales, 
-priorizando mantenibilidad, escalabilidad y desacoplamiento del dominio.
-
----
-
-### 🔧 Core tecnológico
-
-| Tecnología | Descripción |
-
-|-----------|------------|
-
-| **Java 21** | Lenguaje principal con características modernas (records, switch expressions, inmutabilidad) |
-
-| **Spring Boot 4** | Framework para construcción de APIs REST desacopladas |
-
-| **Maven** | Gestión de dependencias y ciclo de vida del proyecto |
-
-| **Tomcat embebido** | Servidor HTTP integrado para ejecución standalone |
-
+* no requiere base de datos
+* no depende de servicios externos
+* usa datos determinísticos y reproducibles
+* puede ejecutarse rápidamente en local o CI
+* funciona como documentación viva del negocio
 
 ---
 
-### 🌐 API & Documentación
+## 13. Limitaciones actuales
 
-| Tecnología | Descripción |
-
-|-----------|------------|
-
-| **Spring Web MVC** | Exposición de endpoints REST |
-
-| **Springdoc OpenAPI (Swagger)** | Generación automática de documentación interactiva |
-
-
-📍 Acceso a Swagger:
-
-http://localhost:9096/swagger-ui.html
-
-
+* los providers actuales son mocks en memoria
+* no existe persistencia real
+* no existe versionado de reglas
+* no hay configuración dinámica de reglas
+* el motor no soporta reglas configurables vía base de datos
+* no se maneja concurrencia avanzada
+* no existe auditoría persistente
+* no hay versionado de evaluaciones
 
 ---
 
-### ✅ Validación
+## 14. Mejoras futuras
 
-| Tecnología | Descripción |
-
-|-----------|------------|
-
-| **Jakarta Validation (Spring Validation)** | Validación declarativa de requests mediante anotaciones (`@NotNull`, `@NotBlank`, `@DecimalMin`, etc.) |
-
+* integración con base de datos relacional, por ejemplo PostgreSQL
+* providers reales para fuentes financieras, legales y de historial
+* motor de reglas configurable
+* métricas y observabilidad con Micrometer / Prometheus
+* auditoría persistente
+* versionado de evaluaciones
+* versionado de reglas
+* configuración externa de comportamiento del motor
 
 ---
 
-### 🧪 Testing
+## 15. Contexto del proyecto
 
-| Tecnología | Descripción |
+Este proyecto fue desarrollado como parte de una prueba técnica con el objetivo de demostrar:
 
-|-----------|------------|
+* diseño de arquitectura desacoplada
+* modelado de dominio
+* implementación de un motor de reglas
+* separación de responsabilidades
+* testabilidad del núcleo de negocio
+* claridad en la construcción de una API backend
 
-| **JUnit 5** | Framework de pruebas unitarias |
+El enfoque principal fue priorizar:
 
-| **Spring Boot Test** | Soporte para pruebas de integración |
+* claridad
+* extensibilidad
+* mantenibilidad
+* independencia del dominio respecto al framework
+* validación exhaustiva de reglas de negocio
 
+---
 
-Ejecución de pruebas:
+## Conclusión
 
+Ordenaris Risk Engine es un proyecto orientado a demostrar cómo construir un backend empresarial con **Spring Boot**, **Arquitectura Hexagonal** y un fuerte énfasis en **pruebas del negocio**.
 
-mvn test
+Más que un simple CRUD o una API convencional, este proyecto busca mostrar:
 
-⚡ Productividad del desarrollador
+* cómo modelar un dominio real,
+* cómo separar aplicación, dominio e infraestructura,
+* cómo diseñar reglas desacopladas,
+* cómo documentar escenarios de negocio,
+* y cómo convertir las pruebas en un activo central del diseño.
 
-Tecnología	Descripción
-
-Lombok	Reducción de código boilerplate
-
-Spring Boot DevTools	Recarga automática durante desarrollo
-
-Gestión de build
-
-El proyecto utiliza Maven con:
-
-
-spring-boot-maven-plugin → empaquetado y ejecución de la aplicación
-
-maven-compiler-plugin → soporte para annotation processing (Lombok)
-
-Decisiones de diseño
-
-
-Este stack permite:
-
-
-Separación clara de responsabilidades (Hexagonal / Clean Architecture)
-
-Independencia del dominio respecto a frameworks
-
-Alta testabilidad del núcleo de negocio
-
-Sustitución sencilla de infraestructura (mocks → implementaciones reales)
-
-Escalabilidad para entornos productivos
-
-Gestión de dependencias
-
-
-El proyecto utiliza como base:
-
-
-org.springframework.boot:spring-boot-starter-parent
-
-
-Lo cual permite:
-
-
-Versionado consistente de dependencias
-
-Reducción de configuración manual
-
-Compatibilidad garantizada entre librerías
-
+El valor principal del proyecto está en que las **pruebas unitarias y funcionales no solo validan código, sino que validan decisiones de negocio**.
