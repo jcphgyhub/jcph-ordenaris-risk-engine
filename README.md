@@ -54,6 +54,15 @@ Backend Engineer | Java | Spring Boot | Arquitectura Hexagonal | Python
 **GitHub:** https://github.com/jcphgyhub  
 **LinkedIn:** https://linkedin.com/in/jcphsrdeveloper/
 
+
+## Descripción
+
+Este proyecto forma parte de una implementación práctica de arquitectura hexagonal aplicada a motores de riesgo.
+
+Repositorio completo disponible en:
+
+[![GitHub](https://img.shields.io/badge/GitHub-Ordenaris%20Risk%20Engine-black?logo=github)](https://github.com/jcphgyhub/jcph-ordenaris-risk-engine)
+
 ---
 
 ## 2. Resumen ejecutivo
